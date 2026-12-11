@@ -13,6 +13,8 @@
 const GITHUB_REPO = process.env.GITHUB_REPO || "TimFinnigan/oyster-bot";
 
 import { execSync as _execSync } from "child_process";
+import { join } from "path";
+import { getAppRoot } from "../src/runtime-paths.js";
 
 function getExistingFeatures() {
   try {
@@ -86,6 +88,8 @@ function getIssue(number) {
 }
 
 function buildImplementPrompt(issue) {
+  const repoRoot = getAppRoot();
+
   return `You are implementing a feature for "oyster-bot" — a self-hosted Telegram bot that wraps Claude AI.
 
 Here is the GitHub feature request to implement:
@@ -95,9 +99,9 @@ Here is the GitHub feature request to implement:
 ${issue.body}
 
 ## Instructions
-- Implement this feature in the oyster-bot codebase at /Users/tim/Claude/oyster-bot
+- Implement this feature in the oyster-bot codebase at ${repoRoot}
 - Follow existing patterns (look at other plugins for reference)
-- New plugins go in /Users/tim/Claude/oyster-bot/plugins/
+- New plugins go in ${join(repoRoot, "plugins")}/
 - Keep it simple and focused — only implement what the issue describes
 - When done, summarize what you changed and which files were modified`;
 }
