@@ -25,6 +25,10 @@ function parsePathList(input) {
     .filter(Boolean);
 }
 
+export function getAppRoot() {
+  return appRoot;
+}
+
 export function getDataDir(config = null) {
   if (config?.paths?.dataDir) return config.paths.dataDir;
   return resolvePath(process.env.DATA_DIR, "./data");
